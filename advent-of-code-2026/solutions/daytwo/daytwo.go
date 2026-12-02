@@ -30,8 +30,9 @@ func PartA(inst string) int64 {
 
 func PartB(inst string) int64 {
 	var rv int64
+	n := int64(len(lookup))
 
-	counts := map[int64]int64{}
+	counts := [6]int{}
 
 	for i := range inst {
 		counts[lookup[inst[i]]]++
@@ -40,17 +41,10 @@ func PartB(inst string) int64 {
 	curr := int64(0)
 	for range inst {
 		chosen := curr
-		for {
-			if v, ok := counts[chosen]; ok && v > 0 {
-				counts[chosen]--
-				break
-			}
-			if chosen == 0 {
-				chosen = 5
-			} else {
-				chosen--
-			}
+		for counts[chosen] == 0 {
+			chosen = (chosen - 1 + n) % n
 		}
+		counts[chosen]--
 		if chosen == curr {
 			rv += int64(len(lookup))
 		} else if chosen < curr {

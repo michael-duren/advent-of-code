@@ -13,7 +13,7 @@ func TestPartA(t *testing.T) {
 	tests := []struct {
 		name string
 		inst string
-		want int64
+		want int
 	}{
 		{
 			name: "example1",
@@ -52,7 +52,7 @@ func TestPartB(t *testing.T) {
 	tests := []struct {
 		name string
 		inst string
-		want int64
+		want int
 	}{
 		{
 			name: "example1",

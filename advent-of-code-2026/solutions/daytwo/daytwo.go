@@ -1,6 +1,6 @@
 package daytwo
 
-var lookup = map[byte]int64{
+var lookup = map[byte]int{
 	'r': 0,
 	'o': 1,
 	'y': 2,
@@ -9,16 +9,16 @@ var lookup = map[byte]int64{
 	'v': 5,
 }
 
-func PartA(inst string) int64 {
-	var rv int64
+func PartA(inst string) int {
+	var rv int
 
-	prev := int64(0)
+	prev := int(0)
 	for i := 0; i < len(inst); i++ {
 		next := lookup[inst[i]]
 		if next == prev {
-			rv += int64(len(lookup))
+			rv += len(lookup)
 		} else if next < prev {
-			rv += int64(len(lookup)) - prev + next
+			rv += len(lookup) - prev + next
 		} else {
 			rv += next - prev
 		}
@@ -28,32 +28,11 @@ func PartA(inst string) int64 {
 	return rv
 }
 
-func PartB(inst string) int64 {
-	var rv int64
-	n := int64(len(lookup))
-
-	counts := [6]int{}
-
+func PartB(inst string) int {
+	loss := 0
 	for i := range inst {
-		counts[lookup[inst[i]]]++
+		loss = max(loss, (len(lookup)-lookup[inst[i]])%len(lookup))
 	}
 
-	curr := int64(0)
-	for range inst {
-		chosen := curr
-		for counts[chosen] == 0 {
-			chosen = (chosen - 1 + n) % n
-		}
-		counts[chosen]--
-		if chosen == curr {
-			rv += int64(len(lookup))
-		} else if chosen < curr {
-			rv += int64(len(lookup)) - curr + chosen
-		} else {
-			rv += chosen - curr
-		}
-		curr = chosen
-	}
-
-	return rv
+	return len(inst)*len(lookup) - loss
 }

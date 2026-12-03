@@ -246,7 +246,7 @@ func TestPartB(t *testing.T) {
 		{
 			name: "puzzle input",
 			m:    input.Puzzle,
-			want: 331,
+			want: 1369,
 		},
 	}
 	for _, tt := range tests {

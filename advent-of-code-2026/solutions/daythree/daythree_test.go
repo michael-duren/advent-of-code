@@ -139,3 +139,122 @@ func TestPartA(t *testing.T) {
 		})
 	}
 }
+
+func TestPartB(t *testing.T) {
+	input := helpers.ParsePuzzleInput()
+	tests := []struct {
+		name string
+		m    []string
+		want int
+	}{
+		{
+			name: "one axis-aligned square at map ends",
+			m: []string{
+				"#...#",
+				".....",
+				".....",
+				".....",
+				"#...#",
+			},
+			want: 1,
+		},
+		{
+			name: "one tilted square",
+			m: []string{
+				".#...",
+				"....#",
+				".....",
+				"#....",
+				"...#.",
+			},
+			want: 1,
+		},
+		{
+			name: "one diamond",
+			m: []string{
+				"..#..",
+				".....",
+				"#...#",
+				".....",
+				"..#..",
+			},
+			want: 1,
+		},
+		{
+			name: "one tilted square 7x7",
+			m: []string{
+				"....#..",
+				".......",
+				"#......",
+				".......",
+				"......#",
+				".......",
+				"..#....",
+			},
+			want: 1,
+		},
+		{
+			name: "six axis-aligned squares",
+			m: []string{
+				"#..#..#",
+				".......",
+				".......",
+				"#..#..#",
+				".......",
+				".......",
+				"#..#..#",
+			},
+			want: 6,
+		},
+		{
+			name: "six tilted squares",
+			m: []string{
+				"..#....",
+				"....#..",
+				".#....#",
+				"...#...",
+				"#....#.",
+				"..#....",
+				"....#..",
+			},
+			want: 6,
+		},
+		{
+			name: "five squares among noise",
+			m: []string{
+				"#.###",
+				".##.#",
+				"##.##",
+				".#.#.",
+				".##.#",
+			},
+			want: 5,
+		},
+		{
+			name: "full 7x7 grid",
+			m: []string{
+				"#######",
+				"#######",
+				"#######",
+				"#######",
+				"#######",
+				"#######",
+				"#######",
+			},
+			want: 196,
+		},
+		{
+			name: "puzzle input",
+			m:    input.Puzzle,
+			want: 331,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := PartB(tt.m)
+			if got != tt.want {
+				t.Errorf("PartB() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
